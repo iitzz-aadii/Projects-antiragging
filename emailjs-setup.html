@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EmailJS Setup for Anti-Ragging Portal</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        line-height: 1.6;
+      }
+      .step {
+        background: #f5f5f5;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 10px;
+        border-left: 5px solid #667eea;
+      }
+      .code {
+        background: #2d3748;
+        color: #e2e8f0;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+        font-family: monospace;
+      }
+      .warning {
+        background: #fed7d7;
+        border: 1px solid #feb2b2;
+        color: #c53030;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+      .success {
+        background: #c6f6d5;
+        border: 1px solid #9ae6b4;
+        color: #22543d;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+      .highlight {
+        background: #ffd700;
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🚀 EmailJS Setup Guide for Anti-Ragging Portal</h1>
+
+    <div class="warning">
+      <strong>⚠️ IMPORTANT:</strong> Currently, student reports are NOT being
+      sent anywhere! They're only stored temporarily in the browser and will be
+      lost.
+    </div>
+
+    <h2>📧 Quick Setup (15 minutes)</h2>
+
+    <div class="step">
+      <h3>Step 1: Create EmailJS Account</h3>
+      <ol>
+        <li>
+          Go to
+          <a href="https://www.emailjs.com/" target="_blank">EmailJS.com</a>
+        </li>
+        <li>Click "Sign Up" and create a free account</li>
+        <li>Verify your email address</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Step 2: Add Email Service</h3>
+      <ol>
+        <li>In EmailJS dashboard, click "Email Services"</li>
+        <li>Click "Add New Service"</li>
+        <li>Choose "Gmail" (recommended) or "Outlook"</li>
+        <li>Follow the setup instructions</li>
+        <li>Note down your <span class="highlight">Service ID</span></li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Step 3: Create Email Template</h3>
+      <ol>
+        <li>Click "Email Templates" in dashboard</li>
+        <li>Click "Create New Template"</li>
+        <li>Use this template content:</li>
+      </ol>
+
+      <div class="code">
+        Subject: 🚨 NEW ANTI-RAGGING REPORT - URGENT ACTION REQUIRED A new
+        incident has been reported on the Anti-Ragging Portal: 📋 REPORT
+        DETAILS: • Name: {{from_name}} • Email: {{from_email}} • Phone:
+        {{phone}} • Incident Type: {{incident_type}} • Location: {{location}} •
+        Date: {{date}} • Anonymous Report: {{anonymous}} 📝 DESCRIPTION:
+        {{description}} 👥 WITNESSES: {{witnesses}} ⏰ REPORTED AT:
+        {{timestamp}} --- This is an automated message from your Anti-Ragging
+        Portal. Please respond to {{from_email}} within 24 hours.
+      </div>
+
+      <p>4. Note down your <span class="highlight">Template ID</span></p>
+    </div>
+
+    <div class="step">
+      <h3>Step 4: Get Your User ID</h3>
+      <ol>
+        <li>In EmailJS dashboard, click "Account" → "API Keys"</li>
+        <li>Copy your <span class="highlight">Public Key</span></li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h3>Step 5: Update Your Website</h3>
+
+      <p>
+        <strong
+          >Add this to your HTML file (index.html) in the &lt;head&gt;
+          section:</strong
+        >
+      </p>
+
+      <div class="code">
+        &lt;!-- Add EmailJS for sending reports --&gt; &lt;script
+        src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"&gt;&lt;/script&gt;
+        &lt;script&gt; emailjs.init("YOUR_PUBLIC_KEY_HERE"); &lt;/script&gt;
+      </div>
+
+      <p>
+        <strong>Replace the submitReport function in your script.js:</strong>
+      </p>
+
+      <div class="code">
+        function submitReport(data, submitButton, originalText) { // Show
+        loading state submitButton.innerHTML = '&lt;i class="fas fa-spinner
+        fa-spin"&gt;&lt;/i&gt; Sending Report...'; submitButton.disabled = true;
+        // Prepare email data const templateParams = { from_name: data.name,
+        from_email: data.email, phone: data.phone || 'Not provided',
+        incident_type: data.incidentType, location: data.location, date:
+        data.date, description: data.description, witnesses: data.witnesses ||
+        'None', anonymous: data.anonymous ? 'Yes' : 'No', timestamp: new
+        Date().toLocaleString() }; // Send email using EmailJS
+        emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+        .then(function(response) { console.log('SUCCESS!', response.status,
+        response.text); showSuccessMessage('Report submitted successfully!
+        We\'ll get back to you soon.'); }, function(error) {
+        console.log('FAILED...', error); showError('Failed to submit report.
+        Please try again or contact us directly.'); }) .finally(function() { //
+        Reset button submitButton.innerHTML = originalText;
+        submitButton.disabled = false; }); }
+      </div>
+    </div>
+
+    <div class="step">
+      <h3>Step 6: Test It!</h3>
+      <ol>
+        <li>Fill out the report form on your website</li>
+        <li>Submit a test report</li>
+        <li>Check your email inbox</li>
+        <li>You should receive the report immediately!</li>
+      </ol>
+    </div>
+
+    <div class="success">
+      <strong>🎉 Congratulations!</strong> Now when students submit reports,
+      you'll receive them directly in your email inbox with all the details.
+    </div>
+
+    <h2>🔧 Troubleshooting</h2>
+
+    <div class="step">
+      <h3>Common Issues:</h3>
+      <ul>
+        <li>
+          <strong>Reports not sending:</strong> Check browser console for errors
+        </li>
+        <li>
+          <strong>Wrong email template:</strong> Verify Template ID is correct
+        </li>
+        <li>
+          <strong>Service not working:</strong> Verify Service ID is correct
+        </li>
+        <li><strong>No emails received:</strong> Check spam folder</li>
+      </ul>
+    </div>
+
+    <h2>📱 What Happens Now?</h2>
+
+    <div class="step">
+      <ol>
+        <li><strong>Student fills form</strong> → Types incident details</li>
+        <li>
+          <strong>Student clicks submit</strong> → Button shows "Sending
+          Report..."
+        </li>
+        <li>
+          <strong>EmailJS processes</strong> → Sends data to your email service
+        </li>
+        <li>
+          <strong>Email arrives</strong> → You get full report in your inbox
+        </li>
+        <li>
+          <strong>You can respond</strong> → Reply directly to student's email
+        </li>
+      </ol>
+    </div>
+
+    <h2>🚀 Next Steps</h2>
+
+    <div class="step">
+      <h3>Immediate (Today):</h3>
+      <ul>
+        <li>✅ Set up EmailJS (15 minutes)</li>
+        <li>✅ Test with sample report</li>
+        <li>✅ Share website with students</li>
+      </ul>
+
+      <h3>This Week:</h3>
+      <ul>
+        <li>📧 Create response email templates</li>
+        <li>👥 Train staff on handling reports</li>
+        <li>📊 Set up Google Forms as backup</li>
+      </ul>
+
+      <h3>This Month:</h3>
+      <ul>
+        <li>💾 Consider upgrading to database solution</li>
+        <li>📊 Add admin dashboard</li>
+        <li>🤖 Implement automated responses</li>
+      </ul>
+    </div>
+
+    <div class="warning">
+      <strong>⚠️ REMEMBER:</strong>
+      <ul>
+        <li>
+          Replace <span class="highlight">YOUR_PUBLIC_KEY_HERE</span> with your
+          actual EmailJS public key
+        </li>
+        <li>
+          Replace <span class="highlight">YOUR_SERVICE_ID</span> with your
+          actual service ID
+        </li>
+        <li>
+          Replace <span class="highlight">YOUR_TEMPLATE_ID</span> with your
+          actual template ID
+        </li>
+        <li>Test immediately after setup</li>
+      </ul>
+    </div>
+
+    <h2>📞 Need Help?</h2>
+
+    <div class="step">
+      <ul>
+        <li>
+          <strong>EmailJS Support:</strong>
+          <a href="mailto:support@emailjs.com">support@emailjs.com</a>
+        </li>
+        <li>
+          <strong>Documentation:</strong>
+          <a href="https://www.emailjs.com/docs/" target="_blank"
+            >EmailJS Docs</a
+          >
+        </li>
+        <li>
+          <strong>Community:</strong>
+          <a href="https://github.com/emailjs/emailjs-com" target="_blank"
+            >GitHub</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="success">
+      <strong>🎯 Goal:</strong> Get students' anti-ragging reports to you
+      quickly and securely. Start with EmailJS (it's the fastest), then upgrade
+      as needed!
+    </div>
+
+    <hr />
+    <p>
+      <em
+        >This guide will get your anti-ragging portal working with real email
+        notifications in under 15 minutes!</em
+      >
+    </p>
+  </body>
+</html>

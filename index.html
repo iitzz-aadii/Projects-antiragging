@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anti-Ragging Portal - Support for Freshers</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Add EmailJS for sending reports -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+      emailjs.init("vDPCrxdbC-pQiwrEJ");
+    </script>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <i class="fas fa-shield-alt"></i>
+          <span>Anti-Ragging Portal</span>
+        </div>
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="#home" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="#report" class="nav-link">Report Incident</a>
+          </li>
+          <li class="nav-item">
+            <a href="#resources" class="nav-link">Resources</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">Contact</a>
+          </li>
+        </ul>
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Welcome to a Safe Learning Environment</h1>
+        <p>Together we can create a campus free from ragging and harassment</p>
+        <div class="hero-buttons">
+          <button
+            class="btn btn-primary"
+            onclick="scrollToSection('report')"
+            aria-label="Report an Incident"
+          >
+            <i class="fas fa-exclamation-triangle"></i>
+            Report Incident
+          </button>
+          <button
+            class="btn btn-secondary"
+            onclick="scrollToSection('resources')"
+            aria-label="See resources and information"
+          >
+            <i class="fas fa-book"></i>
+            Learn More
+          </button>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-users-shield"></i>
+        <img
+          src="https://iili.io/K9LrgG2.md.jpg"
+          alt="Safe Campus"
+          style="max-width: 100%; border-radius: 12px; margin-top: 20px;"
+        />
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2>What is Ragging?</h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>
+              Ragging is any act that causes, or is likely to cause, any
+              physical, psychological or physiological harm or fear or
+              apprehension in a fresher or junior student. It includes:
+            </p>
+            <ul>
+              <li>Verbal abuse and bullying</li>
+              <li>Physical harassment</li>
+              <li>Mental torture</li>
+              <li>Financial exploitation</li>
+              <li>Any other form of intimidation</li>
+            </ul>
+            <p>
+              <strong
+                >Remember: Ragging is a criminal offense and is strictly
+                prohibited!</strong
+              >
+            </p>
+          </div>
+          <div class="about-stats">
+            <div class="stat-card">
+              <i class="fas fa-ban"></i>
+              <h3>Zero Tolerance</h3>
+              <p>Strict action against perpetrators</p>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-phone"></i>
+              <h3>24/7 Support</h3>
+              <p>Always here to help you</p>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-user-shield"></i>
+              <h3>Confidential</h3>
+              <p>Your privacy is protected</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Report Section -->
+    <section id="report" class="report">
+      <div class="container">
+        <h2>Report an Incident</h2>
+        <p class="section-subtitle">
+          Your voice matters. Report any incident of ragging immediately.
+        </p>
+
+        <div class="report-form-container">
+          <form id="reportForm" class="report-form">
+            <div class="form-group">
+              <label for="name">Your Name (Optional)</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="Enter your phone number"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="incidentType">Type of Incident</label>
+              <select id="incidentType" name="incidentType" required>
+                <option value="">Select incident type</option>
+                <option value="verbal">Verbal Abuse</option>
+                <option value="physical">Physical Harassment</option>
+                <option value="mental">Mental Torture</option>
+                <option value="financial">Financial Exploitation</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="location">Location of Incident</label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="Where did it happen?"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date of Incident</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="description">Detailed Description</label>
+              <textarea
+                id="description"
+                name="description"
+                rows="5"
+                placeholder="Please describe what happened in detail..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="witnesses">Witnesses (if any)</label>
+              <input
+                type="text"
+                id="witnesses"
+                name="witnesses"
+                placeholder="Names of witnesses, if any"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="anonymous" name="anonymous" />
+                <span class="checkmark"></span>
+                Report anonymously
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit">
+              <i class="fas fa-paper-plane"></i>
+              Submit Report
+            </button>
+          </form>
+
+          <div class="emergency-contact">
+            <h3>Emergency Contacts</h3>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <div>
+                <strong>Anti-Ragging Helpline:</strong>
+                <p>1800-180-5522</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Email:</strong>
+                <p>helpline@antiragging.in</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div>
+                <strong>Police:</strong>
+                <p>100</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources">
+      <div class="container">
+        <h2>Resources & Information</h2>
+        <div class="resources-grid">
+          <div class="resource-card">
+            <i class="fas fa-gavel"></i>
+            <h3>Legal Framework</h3>
+            <p>
+              Learn about the laws and regulations against ragging in India.
+            </p>
+            <button class="btn btn-outline" onclick="showResource('legal')">
+              Learn More
+            </button>
+          </div>
+
+          <div class="resource-card">
+            <i class="fas fa-heart"></i>
+            <h3>Support Groups</h3>
+            <p>Connect with counseling services and support groups.</p>
+            <button class="btn btn-outline" onclick="showResource('support')">
+              Learn More
+            </button>
+          </div>
+
+          <div class="resource-card">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Student Rights</h3>
+            <p>Know your rights as a student and how to protect yourself.</p>
+            <button class="btn btn-outline" onclick="showResource('rights')">
+              Learn More
+            </button>
+          </div>
+
+          <div class="resource-card">
+            <i class="fas fa-users"></i>
+            <h3>Peer Support</h3>
+            <p>Build a network of supportive peers and mentors.</p>
+            <button class="btn btn-outline" onclick="showResource('peer')">
+              Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2>Get in Touch</h2>
+        <div class="contact-content">
+          <div class="contact-info">
+            <h3>We're Here to Help</h3>
+            <p>
+              If you have any questions or need immediate assistance, don't
+              hesitate to reach out.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-method">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <h4>Call Us</h4>
+                  <p>+91 98765 43210</p>
+                </div>
+              </div>
+
+              <div class="contact-method">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <h4>Email Us</h4>
+                  <p>support@antiragging.in</p>
+                </div>
+              </div>
+
+              <div class="contact-method">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <h4>Visit Us</h4>
+                  <p>Student Welfare Office, Main Campus</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form">
+            <h3>Send us a Message</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <input type="text" placeholder="Your Name" required />
+              </div>
+              <div class="form-group">
+                <input type="email" placeholder="Your Email" required />
+              </div>
+              <div class="form-group">
+                <input type="text" placeholder="Subject" required />
+              </div>
+              <div class="form-group">
+                <textarea
+                  placeholder="Your Message"
+                  rows="4"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Anti-Ragging Portal</h3>
+            <p>Creating a safe and supportive environment for all students.</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#report">Report</a></li>
+              <li><a href="#resources">Resources</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Emergency</h4>
+            <ul>
+              <li><strong>Helpline:</strong> 1800-180-5522</li>
+              <li><strong>Police:</strong> 100</li>
+              <li><strong>Email:</strong> emergency@antiragging.in</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; <span id="currentYear"></span> Anti-Ragging Portal. All
+            rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Resource Modal -->
+    <div id="resourceModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message">
+      <i class="fas fa-check-circle"></i>
+      <span>Report submitted successfully! We'll get back to you soon.</span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
